@@ -183,6 +183,8 @@ export function RecordForm({
                       <label>{label}</label>
                       <input
                         type={type || 'text'}
+                        min={type === 'date' ? '1940-01-01' : undefined}
+                        max={type === 'date' ? '2099-12-31' : undefined}
                         placeholder={!editId && type !== 'date' ? `Default: ${DEMO_DEFAULTS[key]}` : undefined}
                         value={form[key] || ''}
                         onChange={(e) => setForm((f) => ({ ...f, [key]: e.target.value }))}

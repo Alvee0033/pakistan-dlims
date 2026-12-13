@@ -41,6 +41,16 @@
   display: block;
 }
 
+.pk-hologram-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+  display: block;
+}
+
 .pk-f {
   position: absolute;
   font-family: 'Segoe UI', Arial, Helvetica, sans-serif;

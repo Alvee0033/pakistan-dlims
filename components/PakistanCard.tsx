@@ -42,6 +42,15 @@ export function PakistanCard({
             </>
           )}
 
+          <img
+            src="/card-hologram.png"
+            alt=""
+            aria-hidden="true"
+            className="pk-hologram-overlay"
+            loading="eager"
+            decoding="sync"
+          />
+
           <div className="pk-f pk-val pk-name">{record.name || ''}</div>
           <div className="pk-f pk-val pk-father">{record.fatherName || ''}</div>
           <div className="pk-f pk-val pk-address">{record.address || ''}</div>

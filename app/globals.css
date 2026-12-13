@@ -1,0 +1,252 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #fafafa;
+  color: #222222;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.hidden {
+  display: none;
+}
+
+/* DLIMS Header */
+.dlims-header {
+  background: #ffffff;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.dlims-header-inner {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 32px 0 32px;
+  gap: 16px;
+}
+
+.dlims-logo {
+  height: 58px;
+  width: auto;
+  display: block;
+}
+
+.dlims-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.dlims-nav a {
+  text-decoration: none;
+  color: #1a7a38;
+  font-size: 15px;
+  font-weight: 500;
+  padding-bottom: 14px;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s, color 0.2s;
+  white-space: nowrap;
+}
+
+.dlims-nav a.is-active {
+  border-bottom-color: #f2aa00;
+}
+
+.dlims-nav a:hover {
+  color: #145c2a;
+}
+
+/* Main Verification Form Container */
+.main-form-container {
+  padding: 40px 16px 60px;
+  min-height: calc(100vh - 80px);
+  background: #ffffff;
+}
+
+.form-box {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  max-width: 1100px;
+  margin: 0 auto;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  padding: 48px 32px;
+  gap: 16px;
+  border: 1px solid #f2f2f2;
+}
+
+.form-label {
+  display: block;
+  font-size: 18px;
+  margin-bottom: 12px;
+  color: #222222;
+}
+
+.form-input {
+  width: 100%;
+  font-size: 16px;
+  padding: 10px 16px;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  background: #fafafa;
+  color: #111111;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #f2aa00;
+  background: #ffffff;
+}
+
+.verify-btn {
+  height: 44px;
+  min-width: 180px;
+  background: #f2aa00;
+  color: #ffffff;
+  border: none;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+  padding: 0 26px;
+}
+
+.verify-btn:hover {
+  background: #f2c04b;
+}
+
+.verify-btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.alert {
+  padding: 12px 18px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+
+.alert-danger {
+  background: #fdecea;
+  border: 1px solid #f5c6cb;
+  color: #b71c1c;
+}
+
+.loader-wrap {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 16px;
+  color: #555555;
+}
+
+/* Verification Result Card (Exact dlvitp.com.pk replica) */
+.result-outer {
+  max-width: 700px;
+  margin: 24px auto 0;
+}
+
+.result-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 40px 30px;
+  color: #222222;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+}
+
+.result-avatar-wrap {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.result-avatar {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  background: #ffffff;
+  display: inline-block;
+}
+
+.section-heading {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 20px 0 8px;
+  color: #222222;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e6e6e6;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin-bottom: 12px;
+  font-size: 15px;
+  flex-wrap: wrap;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.info-label {
+  color: #737a75;
+}
+
+.info-value {
+  color: #0a0a0a;
+}
+
+.status-valid {
+  color: #1a7a38;
+  font-weight: 700;
+}
+
+@media (max-width: 767.98px) {
+  .dlims-header-inner {
+    padding: 12px 14px 0;
+    overflow-x: auto;
+  }
+  .dlims-logo {
+    height: 44px;
+  }
+  .dlims-nav {
+    gap: 16px;
+    flex-wrap: nowrap;
+  }
+  .form-box {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 24px 16px;
+  }
+  .verify-btn {
+    width: 100%;
+    margin-top: 8px;
+  }
+  .result-card {
+    padding: 28px 18px;
+  }
+}
+
+@media (max-width: 500px) {
+  .info-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}

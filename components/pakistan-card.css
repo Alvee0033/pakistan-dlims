@@ -61,10 +61,10 @@
 
 .pk-photo-box {
   position: absolute;
-  left: 8.6%;
-  top: 38.9%;
-  width: 22.3%;
-  bottom: 18.2%;
+  left: 8.45%;
+  top: 38.7%;
+  width: 22.55%;
+  bottom: 18.05%;
   overflow: hidden;
   background: #eef4fa;
 }
@@ -80,10 +80,10 @@
 
 .pk-mini-photo-box {
   position: absolute;
-  left: 84.9%;
-  top: 79.4%;
-  width: 8.8%;
-  bottom: 3.1%;
+  left: 84.72%;
+  top: 79.2%;
+  width: 9.15%;
+  bottom: 2.9%;
   overflow: hidden;
   background: #eef4fa;
 }

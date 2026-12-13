@@ -121,7 +121,7 @@ export function RecordForm({
   };
 
   useEffect(() => {
-    const base = typeof window !== 'undefined' ? window.location.origin : 'https://dlvitp.com.pk';
+    const base = typeof window !== 'undefined' ? window.location.origin : 'https://punjab.dlimsvr.com';
     const target = `${base}/?s=${encodeURIComponent(cnicClean || '3130485471771')}`;
     QRCode.toDataURL(target, { width: 220, margin: 1, errorCorrectionLevel: 'M' }).then(setPreviewQr).catch(() => {});
   }, [cnicClean]);
@@ -156,22 +156,30 @@ export function RecordForm({
     <AdminShell
       username={username}
       active="new"
-      title={editId ? 'Edit License Card' : 'New License Card'}
-      subtitle={editId ? 'Update license details and preview live' : 'Leave any field blank to keep the default card data shown in the live preview'}
+      title={editId ? 'Edit License Card' : 'Issue Punjab License Card'}
+      subtitle={editId ? 'Update driver details and re-generate card' : 'Live preview updates as you type — leave any field blank to keep the default value'}
     >
-      <div className="adm-split">
-        <section className="adm-card">
-          <div className="adm-card-head">
-            <h2>{editId ? 'Update License Details' : 'Driver & License Details'}</h2>
-            {!editId && <span className="adm-badge">Defaults Ready</span>}
+      <div className="pk-editor-grid">
+        <section className="pk-preview-panel">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
+            <strong style={{ fontSize: 14 }}>Live Card Preview</strong>
+            <span className="pk-pill">Front &amp; Back</span>
           </div>
-          <div className="adm-card-body">
+          <PakistanCard record={previewRecord} qr={previewQr} useDefaultMedia={!editId} />
+        </section>
+
+        <section className="pk-panel">
+          <div className="pk-panel-head">
+            <h2>{editId ? 'Update Details' : 'Driver & License Details'}</h2>
+            {!editId && <span className="pk-pill">Defaults Active</span>}
+          </div>
+          <div className="pk-panel-body">
             <form onSubmit={save}>
-              <div className="adm-form-section">
-                <h3 className="adm-form-section-title">License &amp; District</h3>
-                <div className="adm-form-grid">
+              <div className="pk-form-group">
+                <h3 className="pk-group-title">License &amp; District</h3>
+                <div className="pk-fields-grid">
                   {licenseFields.map(([key, label, type]) => (
-                    <div className="adm-field" key={key}>
+                    <div className="pk-field" key={key}>
                       <label>{label}</label>
                       <input
                         type={type || 'text'}
@@ -184,11 +192,11 @@ export function RecordForm({
                 </div>
               </div>
 
-              <div className="adm-form-section">
-                <h3 className="adm-form-section-title">Holder &amp; Address</h3>
-                <div className="adm-form-grid">
+              <div className="pk-form-group">
+                <h3 className="pk-group-title">Holder &amp; Address</h3>
+                <div className="pk-fields-grid">
                   {holderFields.map(([key, label, type]) => (
-                    <div className="adm-field" key={key}>
+                    <div className="pk-field" key={key}>
                       <label>{label}</label>
                       <input
                         type={type || 'text'}
@@ -201,37 +209,27 @@ export function RecordForm({
                 </div>
               </div>
 
-              <div className="adm-form-section">
-                <h3 className="adm-form-section-title">Portrait Photo</h3>
-                <div className="adm-form-grid">
-                  <div className="adm-field">
-                    <label>Holder Photo (Optional — uses default if empty)</label>
-                    <input
-                      type="file"
-                      accept="image/png,image/jpeg,image/webp"
-                      onChange={(e) => e.target.files?.[0] && readUpload(e.target.files[0], (photoData) => setForm((f) => ({ ...f, photoData })), setError)}
-                    />
-                  </div>
+              <div className="pk-form-group">
+                <h3 className="pk-group-title">Portrait Photo</h3>
+                <div className="pk-field">
+                  <label>Holder Photo (Optional — uses default if empty)</label>
+                  <input
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp"
+                    onChange={(e) => e.target.files?.[0] && readUpload(e.target.files[0], (photoData) => setForm((f) => ({ ...f, photoData })), setError)}
+                  />
                 </div>
               </div>
 
-              {error && <p className="admin-error">{error}</p>}
+              {error && <p className="pk-err">{error}</p>}
 
               <div style={{ marginTop: 18 }}>
-                <button type="submit" className="admin-primary" disabled={saving}>
-                  {saving ? 'Saving...' : editId ? 'Save Changes & View Card' : 'Create License & Generate QR'}
+                <button type="submit" className="pk-btn-gold" disabled={saving}>
+                  {saving ? 'Saving...' : editId ? 'Save Changes & View Card' : 'Generate License Card & QR'}
                 </button>
               </div>
             </form>
           </div>
-        </section>
-
-        <section className="adm-preview-box">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-            <strong style={{ fontSize: 14 }}>Live Card Preview</strong>
-            <span style={{ fontSize: 12, color: 'var(--adm-muted)' }}>Front &amp; Back</span>
-          </div>
-          <PakistanCard record={previewRecord} qr={previewQr} useDefaultMedia={!editId} />
         </section>
       </div>
     </AdminShell>

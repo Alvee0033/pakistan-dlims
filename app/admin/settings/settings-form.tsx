@@ -42,32 +42,32 @@ export function SettingsForm({ username }: { username: string }) {
     <AdminShell
       username={username}
       active="settings"
-      title="Admin Settings"
+      title="Account Settings"
       subtitle="Update administrator username and password"
     >
-      <section className="adm-card" style={{ maxWidth: 520 }}>
-        <div className="adm-card-head">
-          <h2>Account Credentials</h2>
+      <section className="pk-panel" style={{ maxWidth: 520 }}>
+        <div className="pk-panel-head">
+          <h2>Administrator Credentials</h2>
         </div>
-        <div className="adm-card-body">
+        <div className="pk-panel-body">
           <form onSubmit={onSubmit}>
-            <div className="adm-field" style={{ marginBottom: 14 }}>
+            <div className="pk-field" style={{ marginBottom: 14 }}>
               <label>Admin Username</label>
               <input type="text" value={newUsername} onChange={(e) => setNewUsername(e.target.value)} required />
             </div>
-            <div className="adm-field" style={{ marginBottom: 14 }}>
+            <div className="pk-field" style={{ marginBottom: 14 }}>
               <label>Current Password</label>
               <input type="password" value={currentPassword} onChange={(e) => setCurrentPassword(e.target.value)} required />
             </div>
-            <div className="adm-field" style={{ marginBottom: 16 }}>
+            <div className="pk-field" style={{ marginBottom: 16 }}>
               <label>New Password (leave blank to keep current)</label>
               <input type="password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} placeholder="Minimum 6 characters" />
             </div>
 
-            {error && <div className="admin-error">{error}</div>}
-            {success && <div className="admin-success">{success}</div>}
+            {error && <div className="pk-err">{error}</div>}
+            {success && <div className="pk-ok">{success}</div>}
 
-            <button type="submit" className="admin-primary" disabled={saving}>
+            <button type="submit" className="pk-btn-gold" disabled={saving}>
               {saving ? 'Updating...' : 'Save Credentials'}
             </button>
           </form>

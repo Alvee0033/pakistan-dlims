@@ -34,42 +34,42 @@ export function RecordsClient({ username, initialRecords }: { username: string; 
       username={username}
       active="records"
       title="License Directory"
-      subtitle="Search, view generated cards, verify QR links, edit, or delete records"
+      subtitle="Search records, download cards (PDF/PNG), verify CNIC QR links, edit, or delete"
     >
-      <section className="adm-card">
-        <div className="adm-card-head">
+      <section className="pk-panel">
+        <div className="pk-panel-head">
           <h2>All Records ({filtered.length})</h2>
           <input
             type="search"
-            className="adm-search"
+            className="pk-search"
             placeholder="Search CNIC, License No, Name, District..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
         </div>
 
-        <div className="adm-mobile-list">
+        <div className="pk-mobile-cards">
           {filtered.map((rec) => (
-            <div className="adm-mobile-item" key={rec.id}>
-              <div className="adm-mobile-item-top">
-                <span className="adm-mono">{rec.licenseNumber}</span>
-                <span className="adm-badge">{rec.status}</span>
+            <div className="pk-rec-card" key={rec.id}>
+              <div className="pk-rec-top">
+                <span className="pk-mono">{rec.licenseNumber}</span>
+                <span className="pk-pill">{rec.status}</span>
               </div>
               <h3>{rec.name}</h3>
-              <div className="adm-mobile-meta">CNIC: {rec.cnicFormatted} &middot; {rec.district}</div>
-              <div className="adm-actions">
-                <Link href={`/admin/card/${rec.id}`} className="adm-act adm-act-primary">Card / QR</Link>
-                <Link href={`/?s=${encodeURIComponent(rec.cnicClean)}`} target="_blank" className="adm-act">Verify</Link>
-                <Link href={`/admin/records/new?edit=${rec.id}`} className="adm-act">Edit</Link>
-                <button type="button" onClick={() => handleDelete(rec.id, rec.name)} className="adm-act adm-act-danger">Delete</button>
+              <div className="pk-rec-meta">CNIC: {rec.cnicFormatted} &middot; {rec.district}</div>
+              <div className="pk-actions">
+                <Link href={`/admin/card/${rec.id}`} className="pk-act pk-act-main">Card / Download</Link>
+                <Link href={`/?s=${encodeURIComponent(rec.cnicClean)}`} target="_blank" className="pk-act">Verify</Link>
+                <Link href={`/admin/records/new?edit=${rec.id}`} className="pk-act">Edit</Link>
+                <button type="button" onClick={() => handleDelete(rec.id, rec.name)} className="pk-act pk-act-del">Delete</button>
               </div>
             </div>
           ))}
-          {filtered.length === 0 && <p style={{ color: 'var(--adm-muted)', margin: 8 }}>No matching records found.</p>}
+          {filtered.length === 0 && <p style={{ color: 'var(--pk-muted)', margin: 8 }}>No matching records found.</p>}
         </div>
 
-        <div className="adm-table-wrap">
-          <table className="adm-table">
+        <div className="pk-table-wrap">
+          <table className="pk-table">
             <thead>
               <tr>
                 <th>License No.</th>
@@ -85,19 +85,19 @@ export function RecordsClient({ username, initialRecords }: { username: string; 
             <tbody>
               {filtered.map((rec) => (
                 <tr key={rec.id}>
-                  <td className="adm-mono">{rec.licenseNumber}</td>
-                  <td className="adm-mono">{rec.cnicFormatted}</td>
+                  <td className="pk-mono">{rec.licenseNumber}</td>
+                  <td className="pk-mono">{rec.cnicFormatted}</td>
                   <td><strong>{rec.name}</strong></td>
                   <td>{rec.fatherName}</td>
                   <td>{rec.district}</td>
                   <td>{rec.expiryDate}</td>
-                  <td><span className="adm-badge">{rec.status}</span></td>
+                  <td><span className="pk-pill">{rec.status}</span></td>
                   <td>
-                    <div className="adm-actions">
-                      <Link href={`/admin/card/${rec.id}`} className="adm-act adm-act-primary">Card / QR</Link>
-                      <Link href={`/?s=${encodeURIComponent(rec.cnicClean)}`} target="_blank" className="adm-act">Verify</Link>
-                      <Link href={`/admin/records/new?edit=${rec.id}`} className="adm-act">Edit</Link>
-                      <button type="button" onClick={() => handleDelete(rec.id, rec.name)} className="adm-act adm-act-danger">Delete</button>
+                    <div className="pk-actions">
+                      <Link href={`/admin/card/${rec.id}`} className="pk-act pk-act-main">Card / Download</Link>
+                      <Link href={`/?s=${encodeURIComponent(rec.cnicClean)}`} target="_blank" className="pk-act">Verify</Link>
+                      <Link href={`/admin/records/new?edit=${rec.id}`} className="pk-act">Edit</Link>
+                      <button type="button" onClick={() => handleDelete(rec.id, rec.name)} className="pk-act pk-act-del">Delete</button>
                     </div>
                   </td>
                 </tr>

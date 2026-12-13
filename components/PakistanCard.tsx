@@ -20,7 +20,7 @@ export function PakistanCard({
   return (
     <div className="pk-card-pair">
       <div className="pk-card-sheet">
-        <div className="pk-card-canvas pk-front">
+        <div className="pk-card-canvas pk-front" id="pk-card-front">
           <img
             src="/card-front.png"
             alt="Punjab Driving License Front"
@@ -55,7 +55,7 @@ export function PakistanCard({
       </div>
 
       <div className="pk-card-sheet">
-        <div className="pk-card-canvas pk-back">
+        <div className="pk-card-canvas pk-back" id="pk-card-back">
           <img
             src="/card-back.png"
             alt="Punjab Driving License Back"

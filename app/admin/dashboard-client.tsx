@@ -21,60 +21,65 @@ export function DashboardClient({ username, initialRecords }: { username: string
     <AdminShell
       username={username}
       active="dashboard"
-      title="Dashboard"
-      subtitle="Overview of Punjab driving license records and QR verification"
+      title="Punjab DLIMS Overview"
+      subtitle="Manage Punjab driving licenses, export PDF/PNG cards, and verify CNIC records"
     >
-      <section className="adm-kpis">
-        <div className="adm-kpi">
-          <span>Total Licenses</span>
+      <div className="pk-hero-bar">
+        <div>
+          <h2>Smart License Card Studio</h2>
+          <p>Create a new driving license card with automatic CNIC QR verification and PDF export.</p>
+        </div>
+        <div className="pk-actions">
+          <Link href="/admin/records/new" className="pk-btn-gold" style={{ width: 'auto', textDecoration: 'none' }}>+ Issue New Card</Link>
+          <Link href="/admin/records" className="pk-top-ghost">Browse All ({records.length})</Link>
+        </div>
+      </div>
+
+      <section className="pk-stats-grid">
+        <div className="pk-stat-card">
+          <span>Issued Licenses</span>
           <strong>{records.length}</strong>
-          <small>Active in database</small>
+          <small>{withPhotos} with custom portrait</small>
         </div>
-        <div className="adm-kpi">
-          <span>With Portrait</span>
-          <strong>{withPhotos}</strong>
-          <small>{records.length ? `${Math.round((withPhotos / records.length) * 100)}% custom` : '0%'}</small>
-        </div>
-        <div className="adm-kpi">
+        <div className="pk-stat-card">
           <span>Latest License</span>
-          <strong style={{ fontSize: 16 }}>{latest ? latest.licenseNumber : '—'}</strong>
-          <small>{latest ? latest.name : 'No records yet'}</small>
+          <strong style={{ fontSize: 17 }}>{latest ? latest.licenseNumber : '—'}</strong>
+          <small>{latest ? `${latest.name} · ${latest.district}` : 'No records yet'}</small>
         </div>
-        <div className="adm-kpi">
-          <span>System Status</span>
-          <strong style={{ fontSize: 17, color: '#15803d' }}>Online</strong>
-          <small>QR Verification Ready</small>
+        <div className="pk-stat-card">
+          <span>QR Verification</span>
+          <strong style={{ fontSize: 17 }}>Active</strong>
+          <small>Instant CNIC lookup enabled</small>
         </div>
       </section>
 
-      <section className="adm-card">
-        <div className="adm-card-head">
-          <h2>Recent Records ({records.length})</h2>
-          <Link href="/admin/records" className="adm-btn-outline">View Full Directory &rarr;</Link>
+      <section className="pk-panel">
+        <div className="pk-panel-head">
+          <h2>Recent Licenses ({records.length})</h2>
+          <Link href="/admin/records" className="pk-btn-outline">Full Directory &rarr;</Link>
         </div>
 
-        <div className="adm-mobile-list">
+        <div className="pk-mobile-cards">
           {recent.map((rec) => (
-            <div className="adm-mobile-item" key={rec.id}>
-              <div className="adm-mobile-item-top">
-                <span className="adm-mono">{rec.licenseNumber}</span>
-                <span className="adm-badge">{rec.status}</span>
+            <div className="pk-rec-card" key={rec.id}>
+              <div className="pk-rec-top">
+                <span className="pk-mono">{rec.licenseNumber}</span>
+                <span className="pk-pill">{rec.status}</span>
               </div>
               <h3>{rec.name}</h3>
-              <div className="adm-mobile-meta">CNIC: {rec.cnicFormatted} &middot; {rec.district}</div>
-              <div className="adm-actions">
-                <Link href={`/admin/card/${rec.id}`} className="adm-act adm-act-primary">Card / QR</Link>
-                <Link href={`/?s=${encodeURIComponent(rec.cnicClean)}`} target="_blank" className="adm-act">Verify</Link>
-                <Link href={`/admin/records/new?edit=${rec.id}`} className="adm-act">Edit</Link>
-                <button type="button" onClick={() => handleDelete(rec.id, rec.name)} className="adm-act adm-act-danger">Delete</button>
+              <div className="pk-rec-meta">CNIC: {rec.cnicFormatted} &middot; {rec.district}</div>
+              <div className="pk-actions">
+                <Link href={`/admin/card/${rec.id}`} className="pk-act pk-act-main">Card / Download</Link>
+                <Link href={`/?s=${encodeURIComponent(rec.cnicClean)}`} target="_blank" className="pk-act">Verify</Link>
+                <Link href={`/admin/records/new?edit=${rec.id}`} className="pk-act">Edit</Link>
+                <button type="button" onClick={() => handleDelete(rec.id, rec.name)} className="pk-act pk-act-del">Delete</button>
               </div>
             </div>
           ))}
-          {recent.length === 0 && <p style={{ color: 'var(--adm-muted)', margin: 8 }}>No records yet. Click &ldquo;+ New Card&rdquo; to create one.</p>}
         </div>
 
-        <div className="adm-table-wrap">
-          <table className="adm-table">
+        <div className="pk-table-wrap">
+          <table className="pk-table">
             <thead>
               <tr>
                 <th>License No.</th>
@@ -89,18 +94,18 @@ export function DashboardClient({ username, initialRecords }: { username: string
             <tbody>
               {recent.map((rec) => (
                 <tr key={rec.id}>
-                  <td className="adm-mono">{rec.licenseNumber}</td>
-                  <td className="adm-mono">{rec.cnicFormatted}</td>
+                  <td className="pk-mono">{rec.licenseNumber}</td>
+                  <td className="pk-mono">{rec.cnicFormatted}</td>
                   <td><strong>{rec.name}</strong></td>
                   <td>{rec.district}</td>
                   <td>{rec.expiryDate}</td>
-                  <td><span className="adm-badge">{rec.status}</span></td>
+                  <td><span className="pk-pill">{rec.status}</span></td>
                   <td>
-                    <div className="adm-actions">
-                      <Link href={`/admin/card/${rec.id}`} className="adm-act adm-act-primary">Card / QR</Link>
-                      <Link href={`/?s=${encodeURIComponent(rec.cnicClean)}`} target="_blank" className="adm-act">Verify</Link>
-                      <Link href={`/admin/records/new?edit=${rec.id}`} className="adm-act">Edit</Link>
-                      <button type="button" onClick={() => handleDelete(rec.id, rec.name)} className="adm-act adm-act-danger">Delete</button>
+                    <div className="pk-actions">
+                      <Link href={`/admin/card/${rec.id}`} className="pk-act pk-act-main">Card / Download</Link>
+                      <Link href={`/?s=${encodeURIComponent(rec.cnicClean)}`} target="_blank" className="pk-act">Verify</Link>
+                      <Link href={`/admin/records/new?edit=${rec.id}`} className="pk-act">Edit</Link>
+                      <button type="button" onClick={() => handleDelete(rec.id, rec.name)} className="pk-act pk-act-del">Delete</button>
                     </div>
                   </td>
                 </tr>

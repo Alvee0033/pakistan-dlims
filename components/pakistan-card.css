@@ -155,7 +155,9 @@
   .pk-topnav,
   .pk-page-banner,
   .pk-bottom-dock,
-  .pk-card-toolbar {
+  .pk-card-toolbar,
+  .pk-editor-grid > .pk-panel,
+  .pk-no-print {
     display: none !important;
   }
   .pk-main {

@@ -161,9 +161,14 @@ export function RecordForm({
     >
       <div className="pk-editor-grid">
         <section className="pk-preview-panel">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-            <strong style={{ fontSize: 14 }}>Live Card Preview</strong>
-            <span className="pk-pill">Front &amp; Back</span>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10, gap: 8 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <strong style={{ fontSize: 14 }}>Live Card Preview</strong>
+              <span className="pk-pill">Front &amp; Back</span>
+            </div>
+            <button type="button" onClick={() => window.print()} className="pk-btn-emerald pk-no-print" style={{ padding: '6px 12px', fontSize: 12 }}>
+              Download PDF
+            </button>
           </div>
           <PakistanCard record={previewRecord} qr={previewQr} useDefaultMedia={!editId} />
         </section>

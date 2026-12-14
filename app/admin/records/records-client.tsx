@@ -55,8 +55,17 @@ export function RecordsClient({ username, initialRecords }: { username: string; 
                 <span className="pk-mono">{rec.licenseNumber}</span>
                 <span className="pk-pill">{rec.status}</span>
               </div>
-              <h3>{rec.name}</h3>
-              <div className="pk-rec-meta">CNIC: {rec.cnicFormatted} &middot; {rec.district}</div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10, margin: '4px 0 8px' }}>
+                <img
+                  src={rec.photoData || '/sample-photo.png'}
+                  alt={rec.name}
+                  style={{ width: 38, height: 38, borderRadius: 8, objectFit: 'cover', objectPosition: 'center top', border: '1px solid #cbd5e1', flexShrink: 0 }}
+                />
+                <div>
+                  <h3 style={{ margin: 0 }}>{rec.name}</h3>
+                  <div className="pk-rec-meta" style={{ margin: 0 }}>CNIC: {rec.cnicFormatted} &middot; {rec.district}</div>
+                </div>
+              </div>
               <div className="pk-actions">
                 <Link href={`/admin/card/${rec.id}`} className="pk-act pk-act-main">Card / Download</Link>
                 <Link href={`/?s=${encodeURIComponent(rec.cnicClean)}`} target="_blank" className="pk-act">Verify</Link>
@@ -87,7 +96,16 @@ export function RecordsClient({ username, initialRecords }: { username: string; 
                 <tr key={rec.id}>
                   <td className="pk-mono">{rec.licenseNumber}</td>
                   <td className="pk-mono">{rec.cnicFormatted}</td>
-                  <td><strong>{rec.name}</strong></td>
+                  <td>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                      <img
+                        src={rec.photoData || '/sample-photo.png'}
+                        alt={rec.name}
+                        style={{ width: 34, height: 34, borderRadius: 8, objectFit: 'cover', objectPosition: 'center top', border: '1px solid #cbd5e1', flexShrink: 0 }}
+                      />
+                      <strong>{rec.name}</strong>
+                    </div>
+                  </td>
                   <td>{rec.fatherName}</td>
                   <td>{rec.district}</td>
                   <td>{rec.expiryDate}</td>

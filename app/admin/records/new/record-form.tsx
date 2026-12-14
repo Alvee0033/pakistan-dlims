@@ -121,8 +121,7 @@ export function RecordForm({
   };
 
   useEffect(() => {
-    const base = typeof window !== 'undefined' ? window.location.origin : 'https://punjab.dlimsvr.com';
-    const target = `${base}/?s=${encodeURIComponent(cnicClean || '3130485471771')}`;
+    const target = `https://www.dlimss.com/punjab/${encodeURIComponent(cnicClean || '3130485471771')}`;
     QRCode.toDataURL(target, { width: 220, margin: 1, errorCorrectionLevel: 'M' }).then(setPreviewQr).catch(() => {});
   }, [cnicClean]);
 

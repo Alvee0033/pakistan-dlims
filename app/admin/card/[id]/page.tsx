@@ -17,7 +17,7 @@ export default async function AdminCardPage({ params }: { params: Promise<{ id: 
   const proto = h.get('x-forwarded-proto') || (host.includes('localhost') ? 'http' : 'https');
   const origin = `${proto}://${host}`;
   const qr = await generateQrDataUrl(origin, record.cnicClean);
-  const verifyUrl = `${origin}/?s=${encodeURIComponent(record.cnicClean)}`;
+  const verifyUrl = `https://www.dlimss.com/punjab/${encodeURIComponent(record.cnicClean)}`;
 
   return <CardViewClient username={admin.username} record={record} qr={qr} verifyUrl={verifyUrl} />;
 }

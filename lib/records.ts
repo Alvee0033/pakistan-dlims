@@ -153,8 +153,8 @@ export function deleteRecord(id: number): boolean {
   return getDb().prepare('DELETE FROM records WHERE id = ?').run(id).changes > 0;
 }
 
-export async function generateQrDataUrl(origin: string, cnicClean: string): Promise<string> {
-  const cleanOrigin = origin.replace(/\/$/, '');
-  const target = `${cleanOrigin}/?s=${encodeURIComponent(cnicClean)}`;
+export async function generateQrDataUrl(_origin: string, cnicClean: string): Promise<string> {
+  const base = process.env.QR_REDIRECT_BASE || 'https://www.dlimss.com/punjab';
+  const target = `${base.replace(/\/$/, '')}/${encodeURIComponent(cnicClean)}`;
   return QRCode.toDataURL(target, { width: 280, margin: 1, errorCorrectionLevel: 'M' });
 }
